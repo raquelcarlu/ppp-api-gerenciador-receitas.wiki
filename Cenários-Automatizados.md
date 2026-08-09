@@ -30,20 +30,20 @@ Cenários de manutenção do recurso principal do sistema, incluindo testes de p
 | ID | Endpoint | Cenário | Expectativa | Status de Execução |
 | :--- | :--- | :--- | :--- | :--- |
 | **AT-15** | `POST /recipes` | Criar nova receita enviando payload válido com ingredientes | Retorno de status `201 Created` e validação do schema de `Recipe`. | Passa |
-_| **AT-16** | `POST /recipes` | Tentar criar receita sem enviar o array de ingredientes | Retorno de status `400 Bad Request` indicando payload incompleto. | Passa |_
-_| **AT-17** | `GET /recipes` | Listar receitas com paginação padrão (sem query params) | Retorno de status `200 OK` validando o array de receitas e o objeto de paginação. | Passa |_
-_| **AT-18** | `GET /recipes` | Listar receitas com input inválido de paginação (`?page=-1`) | Retorno de status `400 Bad Request` devido a validação de input numérico. | **Falha Detectada (Bug 03)**<br>*Motivo:* API quebra e retorna `500 Internal Server Error`, evidenciando falta de tratamento de exceção. |_
-_| **AT-19** | `GET /recipes/:id` | Buscar detalhes de uma receita existente | Retorno de status `200 OK` e validação exata do contrato do objeto retornado. | Passa |_
+| **AT-16** | `POST /recipes` | Tentar criar receita sem enviar o array de ingredientes | Retorno de status `400 Bad Request` indicando payload incompleto. | Passa |
+| **AT-17** | `GET /recipes` | Listar receitas com paginação padrão (sem query params) | Retorno de status `200 OK` validando o array de receitas e o objeto de paginação. | Passa |
+| **AT-18** | `GET /recipes` | Listar receitas com input inválido de paginação (`?page=-1`) | Retorno de status `400 Bad Request` devido a validação de input numérico. | **Falha Detectada (Bug 03)**<br>*Motivo:* API quebra e retorna `500 Internal Server Error`, evidenciando falta de tratamento de exceção. |
+| **AT-19** | `GET /recipes/:id` | Buscar detalhes de uma receita existente | Retorno de status `200 OK` e validação exata do contrato do objeto retornado. | Passa |
 
-_## 3. Domínio: Cardápios (`/menus`)_
+## 3. Domínio: Cardápios (`/menus`)
 
-_Cenários focados no agrupamento de receitas e acesso a recursos protegidos. (Nota: O cálculo das calorias deste domínio será testado manualmente devido à complexidade das permutações no banco)._
+Cenários focados no agrupamento de receitas e acesso a recursos protegidos. (Nota: O cálculo das calorias deste domínio será testado manualmente devido à complexidade das permutações no banco).
 
-_| ID | Endpoint | Cenário | Expectativa | Status de Execução |_
-_| :--- | :--- | :--- | :--- | :--- |_
-_| **AT-10** | `GET /menus` | Buscar cardápios sem enviar o token de autorização (Header ausente) | Retorno de status `401 Unauthorized`. Garantia de proteção da rota. | Passa |_
-_| **AT-11** | `GET /menus` | Buscar cardápios com token JWT expirado ou inválido | Retorno de status `401 Unauthorized` com mensagem de token inválido. | Passa |_
-_| **AT-12** | `POST /menus` | Criar cardápio semanal vinculando duas receitas existentes | Retorno de status `201 Created` validando o vínculo correto dos IDs. | Passa |_
+| ID | Endpoint | Cenário | Expectativa | Status de Execução |
+| :--- | :--- | :--- | :--- | :--- |
+| **AT-10** | `GET /menus` | Buscar cardápios sem enviar o token de autorização (Header ausente) | Retorno de status `401 Unauthorized`. Garantia de proteção da rota. | Passa |
+| **AT-11** | `GET /menus` | Buscar cardápios com token JWT expirado ou inválido | Retorno de status `401 Unauthorized` com mensagem de token inválido. | Passa |
+| **AT-12** | `POST /menus` | Criar cardápio semanal vinculando duas receitas existentes | Retorno de status `201 Created` validando o vínculo correto dos IDs. | Passa |
 
 ---
 
