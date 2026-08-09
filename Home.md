@@ -16,7 +16,6 @@ A fundação do processo de qualidade. Como os testes foram pensados antes da ex
 
 ### 2. Automação de Testes (Cypress)
 A suíte de regressão automatizada focada em testes de contrato e integração.
-* [Arquitetura de Automação](./Arquitetura-Automacao) *(Padrões de projeto, organização de pastas e setup do Cypress)*
 * [Cenários Automatizados (API)](./Cenarios-Automatizados) *(Lista de cenários cobertos pelos scripts)*
 
 ### 3. Testes Manuais e Exploratórios
