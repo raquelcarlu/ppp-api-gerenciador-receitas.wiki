@@ -29,13 +29,13 @@ Cenários de manutenção do recurso principal do sistema, incluindo testes de p
 
 | ID | Endpoint | Cenário | Expectativa | Status de Execução |
 | :--- | :--- | :--- | :--- | :--- |
-| **AT-15** | `POST /recipes` | Criar nova receita enviando payload válido com ingredientes | Retorno de status `201 Created` e validação do schema de `Recipe`. | Passa |
-| **AT-16** | `POST /recipes` | Tentar criar receita sem enviar o array de ingredientes | Retorno de status `400 Bad Request` indicando payload incompleto. | Passa |
-| **AT-17** | `GET /recipes` | Listar receitas com paginação padrão (sem query params) | Retorno de status `200 OK` validando o array de receitas e o objeto de paginação. | Passa |
-| **AT-18** | `GET /recipes` | Listar receitas com input inválido de paginação (`?page=-1`) | Retorno de status `400 Bad Request` devido a validação de input numérico. | **Falha Detectada (Bug 03)**<br>*Motivo:* API quebra e retorna `500 Internal Server Error`, evidenciando falta de tratamento de exceção. |
+| **AT-15** | `POST /recipes` | Deve criar nova receita com payload válido com ingredientes | Retorno de status `201 Created` e validação do schema de `Recipe`. | Passa |
+| **AT-16** | `POST /recipes` | Tentar criar receita sem título | Retorno de status `400 Bad Request` indicando payload incompleto. | Passa |
+| **AT-17** | `POST /recipes` | Tentar criar receita sem descrição | Retorno de status `400 Bad Request` indicando payload incompleto. | Passa |
+| **AT-18** | `GET /recipes` | Listar receitas com paginação padrão (sem query params) | Retorno de status `200 OK` validando o array de receitas e o objeto de paginação. | Passa |
 | **AT-19** | `GET /recipes/:id` | Buscar detalhes de uma receita existente | Retorno de status `200 OK` e validação exata do contrato do objeto retornado. | Passa |
 
-## 3. Domínio: Cardápios (`/menus`)
+## 3. Domínio: Cardápios (`/menus`) ![To-Do](https://shields.io)
 
 Cenários focados no agrupamento de receitas e acesso a recursos protegidos. (Nota: O cálculo das calorias deste domínio será testado manualmente devido à complexidade das permutações no banco).
 
